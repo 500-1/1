@@ -24,7 +24,10 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "oled.h"
+#include "font.h"
+#include "string.h"
+#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -93,7 +96,7 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
-
+OLED_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -105,7 +108,14 @@ int main(void)
     /* USER CODE BEGIN 3 */
    a++;
     HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
-    HAL_Delay(5000);
+    HAL_Delay(500);
+     OLED_NewFrame();
+     char buf[16];
+        sprintf(buf, "sf");
+        OLED_PrintASCIIString(0, 0, buf, &afont12x6, OLED_COLOR_NORMAL);
+        sprintf(buf, "sh");
+        OLED_PrintASCIIString(0, 32, buf, &afont12x6, OLED_COLOR_NORMAL);
+        OLED_ShowFrame();
   }
   /* USER CODE END 3 */
 }
