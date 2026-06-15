@@ -1,0 +1,14 @@
+﻿{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cmake",
+            "label": "CMake: Build",
+            "command": "build",
+            "preset": "Debug",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "CMake build task for STM32F103C8"
+        }
+    ]
+}

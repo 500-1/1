@@ -1,0 +1,31 @@
+﻿{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Launch ST-Link GDB Server",
+            "cwd": "${workspaceFolder}",
+            "preBuild": "${command:st-stm32-ide-debug-launch.build}",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/mpu.elf"
+                }
+            ]
+        },
+        {
+            "type": "cortex-debug",
+            "request": "launch",
+            "name": "Cortex-Debug: ST-Link",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/mpu.elf",
+            "servertype": "stlink",
+            "device": "STM32F103C8",
+            "svdFile": "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32F1xx/Include",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "CMake: Build",
+            "armToolchainPath": "C:/Users/10058/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin"
+        }
+    ]
+}
